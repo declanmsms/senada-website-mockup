@@ -1,7 +1,7 @@
-# Senada Wave Productions — website mockup
+# Senada Wave Productions — website
 
-Design mockup for the Senada Wave Productions label website.
-Live: https://declanmsms.github.io/senada-website-mockup/
+Website for the Senada Wave Productions label.
+Live: https://senadawave.com/
 
 ## Adding music links (Spotify, YouTube, pre-save)
 
