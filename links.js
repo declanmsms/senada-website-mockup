@@ -13,7 +13,8 @@ window.SENADA_LINKS = {
     musicVideo: "",     // official music video on YouTube (from 18 Dec)
     youtubeChannel: "",
     tiktok: "",
-    facebook: ""
+    facebook: "",
+    whatsapp: ""        // WhatsApp link for bookings (Reservation button), e.g. https://wa.me/62xxxxxxxxxx
   },
   // One entry per song in the "Records" list. The first link that is filled in is played:
   // Spotify first, then YouTube, then Instagram.

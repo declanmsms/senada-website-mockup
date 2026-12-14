@@ -13,3 +13,7 @@ All music links live in **`links.js`**. To add one:
 
 - Spotify, YouTube and Instagram links play **inside the website** (Records list, Oswin's page).
 - Links left as `""` show "soon".
+
+## WhatsApp for reservations
+
+Paste the booking WhatsApp link (e.g. `https://wa.me/62...`) into `whatsapp: ""` in **`links.js`**. The **Reservation** button on Oswin's artist card then opens WhatsApp. While it is empty, the button goes to the contact form.

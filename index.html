@@ -88,6 +88,30 @@ nav.pill .player .t span{color:var(--muted)}
 /* pages */
 .page{display:none}
 .page.on{display:block}
+/* section dividers */
+.divider{position:relative;height:1px;background:rgba(255,255,255,.2);margin:0 clamp(18px,3vw,40px) clamp(64px,7vw,100px)}
+.divider::before{content:'';position:absolute;left:0;top:-1px;width:72px;height:3px;background:var(--gold)}
+.divider+.meaning{padding-top:0}
+.divider.dv-blk{margin:120px clamp(18px,3vw,40px) 0}
+.divider.dv-blk+.blk{padding-top:clamp(64px,7vw,100px)}
+.divider.dv-c{margin-bottom:0}
+#p-home.on~.dv-c{display:none}
+/* alternating light sections */
+.alt{--bg:#F2EDE4;--bg2:#E8E2D7;--fg:#151413;--muted:#6B655D;--line:rgba(0,0,0,.1);--line2:rgba(0,0,0,.2);--gold:#9A7437;background:var(--bg);color:var(--fg)}
+.alt .meaning .def,.alt.meaning .def,.alt .sec-head .side{color:#45413b}
+.alt .acard p,.alt .ev .body p,.alt .tl p{color:#57524b}
+.alt .disc{border-color:rgba(0,0,0,.3)}
+.alt .disc.mid::after{border-color:rgba(0,0,0,.3)}
+.alt table.trk .soon{border-color:rgba(154,116,55,.5)}
+.alt .gal figcaption{color:#F3F0EA}
+#p-home .meaning,#p-home .services,#p-home .artists,#p-home .records{padding-top:120px;padding-bottom:120px}
+#p-home .feature{margin-top:120px;margin-bottom:120px}
+#p-oswin .blk{padding-top:110px;padding-bottom:110px}
+@media (max-width:700px){#p-home .meaning,#p-home .services,#p-home .artists,#p-home .records{padding-top:80px;padding-bottom:80px}#p-home .feature{margin-top:80px;margin-bottom:80px}#p-oswin .blk{padding-top:80px;padding-bottom:80px}}
+
+.marquee{border-color:rgba(255,255,255,.2)!important}
+@media (max-width:700px){.divider::before{width:48px}}
+
 
 /* HERO */
 .hero{position:relative;min-height:100vh;overflow:hidden;
@@ -442,6 +466,57 @@ footer .legal{grid-column:1/-1;display:flex;justify-content:space-between;font-s
 .logo.hz svg{display:block;height:32px;width:auto}
 footer .fl .logo.hz{display:block;width:100%}footer .fl .logo.hz svg{height:auto;width:100%;max-width:440px}
 @media (max-width:700px){.logo.hz svg{height:26px}}
+
+/* Let's Listen: heading + tracks */
+.records{display:block}
+.records .rec-h{font-size:clamp(52px,7vw,110px);font-weight:400;letter-spacing:-.05em;line-height:.9;margin:0 0 50px}
+.records .rec-h .it{font-family:var(--serif);font-style:italic;color:var(--gold);letter-spacing:-.03em}
+/* artist cards */
+.acards{gap:clamp(14px,1.6vw,24px);border:0!important}
+.acard{border:1px solid var(--line2)!important;border-radius:20px;background:var(--bg2);padding:24px 22px 22px!important;overflow:hidden;min-height:600px;transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .4s,background .4s}
+.acard:hover{transform:translateY(-6px);border-color:var(--gold)!important;background:var(--bg2)}
+.acard .ph{border-radius:14px}
+.acard.empty{background:transparent}
+.acard.empty .ph{border-radius:14px}
+@media (max-width:700px){.acards{gap:14px}.acard{min-height:0;padding:20px 18px 18px!important}.acard .ph{min-height:340px}.acard.empty .ph{min-height:140px}.records .rec-h{font-size:56px;margin-bottom:28px}}
+
+/* swipeable drop-down artist cards (home) */
+.aswipe{display:flex;gap:clamp(14px,1.6vw,22px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;align-items:flex-start;padding-bottom:2px;cursor:grab}
+.aswipe::-webkit-scrollbar{display:none}
+.aswipe.drag{cursor:grabbing;scroll-snap-type:none}
+.aswipe.drag *{pointer-events:none}
+.xcard{flex:0 0 min(520px,84vw);scroll-snap-align:start;border:1px solid var(--line2);border-radius:20px;background:var(--bg2);overflow:hidden;transition:border-color .4s}
+.xcard:hover,.xcard.open{border-color:var(--gold)}
+.xph{position:relative;aspect-ratio:5/6;overflow:hidden;user-select:none}
+.xph img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;filter:grayscale(1) contrast(1.05);transition:filter .6s,transform 1.2s cubic-bezier(.2,.7,.2,1);-webkit-user-drag:none}
+.xcard:hover .xph img,.xcard.open .xph img{filter:none;transform:scale(1.03)}
+.xn{position:absolute;left:16px;top:14px;z-index:2;font-size:12px;color:#F3F0EA;background:rgba(12,12,13,.55);backdrop-filter:blur(6px);padding:4px 10px;border-radius:999px}
+.soon .xph-in{position:absolute;inset:18px;border:1px dashed var(--line2);border-radius:14px;display:grid;place-content:center;text-align:center;color:var(--muted);font-size:14px}
+.soon .xph-in .plus{font-size:64px;font-weight:200;color:var(--fg);display:block;line-height:1}
+.xtog{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px 22px;cursor:pointer}
+.xtog:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.xtog b{display:block;font-size:clamp(22px,2vw,28px);font-weight:400;letter-spacing:-.02em}
+.xtog small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.chev{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;transition:transform .4s,background .3s,border-color .3s}
+.chev::before{content:'';width:9px;height:9px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.xcard.open .chev{transform:rotate(180deg);background:var(--gold);border-color:var(--gold);color:var(--bg)}
+.xdrop{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.7,.2,1)}
+.xcard.open .xdrop{grid-template-rows:1fr}
+.xin{overflow:hidden}
+.xin>div{padding:0 22px 24px}
+.xin p{font-size:14px;line-height:1.6;color:#a9a49d;margin:0 0 20px}
+.xbtns{display:flex;flex-wrap:wrap;align-items:center;gap:20px}
+.xres{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:999px;background:var(--gold);color:#141312;font-size:14px;font-weight:500;transition:background .3s}
+.xres:hover{background:var(--fg)}
+.xnav{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
+.xhint{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.xarrows{display:flex;gap:10px}
+.xarrows button{all:unset;width:48px;height:48px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;cursor:pointer;transition:background .3s,border-color .3s,opacity .3s}
+.xarrows button:hover{border-color:var(--fg)}
+.xarrows button:disabled{opacity:.3;cursor:default}
+.xarrows svg{width:16px;height:16px}
+.yv{margin:60px 0 0;padding-top:26px;border-top:1px solid var(--line2);display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:clamp(24px,2.6vw,38px);letter-spacing:-.02em}
+@media (max-width:700px){.xarrows{display:none}.yv{flex-direction:column;align-items:flex-start;gap:14px;margin-top:44px}.xcard{flex-basis:84vw}}
 </style>
 </head>
 <body>
@@ -663,7 +738,7 @@ footer .fl .logo.hz{display:block;width:100%}footer .fl .logo.hz svg{height:auto
     <div class="meta reveal"><svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" fill="none"><path d="M11 1v8M11 13v8M1 11h8M13 11h8"/></svg>Music · Artist management · Video · Live shows &amp; events</div>
   </section>
 
-  <section class="meaning wrap">
+  <section class="meaning wrap alt">
     <div class="discs reveal">
       <div class="disc l2"><img data-img="violin" alt=""></div>
       <div class="disc"><img data-img="hall" alt=""></div>
@@ -702,7 +777,7 @@ footer .fl .logo.hz{display:block;width:100%}footer .fl .logo.hz svg{height:auto
     </div>
   </section>
 
-  <section class="services wrap">
+  <section class="services wrap alt">
     <div class="sec-head">
       <h2 class="reveal">What<span class="in">we do</span></h2>
       <p class="side reveal">One home for the whole journey of an artist — from the first recording to the stage, the screen and the stream.</p>
@@ -720,36 +795,39 @@ footer .fl .logo.hz{display:block;width:100%}footer .fl .logo.hz svg{height:auto
       <h2 class="reveal">Our<span class="in">Artists</span></h2>
       <div class="side reveal"><p style="margin:0 0 24px">Senada works with voices that move people. Our roster is just beginning — and growing with intention.</p><a class="ulink" href="#/artists">All artists <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></div>
     </div>
-    <div class="acards">
-      <a class="acard reveal" href="#/artists/oswin-wilke">
-        <span class="n">(1)</span><h5>Oswin Wilke</h5>
-        <p>Indonesian tenor soloist with a rare warmth and tenderness — from orchestral stages to intimate ceremonies.</p>
-        <div class="ph"><img data-img="suit" alt="Oswin Wilke"></div>
-        <span class="go">↗</span>
-      </a>
-      <a class="acard empty reveal" href="#/artists">
-        <span class="n">(2)</span><h5>Coming soon</h5>
-        <p>The next Senada artist will be announced in 2027.</p>
-        <div class="ph"><div><span class="plus">+</span>Announcement soon</div></div>
-        <span class="go">↗</span>
-      </a>
-      <a class="acard empty reveal" href="#/contact">
-        <span class="n">(3)</span><h5>Your voice?</h5>
-        <p>We are listening for new artists. Send us your demo and your story.</p>
-        <div class="ph"><div><span class="plus">+</span>Send your demo</div></div>
-        <span class="go">↗</span>
-      </a>
+    <div class="aswipe-wrap">
+      <div class="aswipe" id="aswipe" aria-label="Artists. Swipe left for more.">
+      <article class="xcard">
+        <div class="xph"><span class="xn">(1)</span><img data-img="suit" alt="Oswin Wilke"></div>
+        <button class="xtog" type="button" aria-expanded="false"><span><b>Oswin Wilke</b><small>Tenor · Opera · Musical · Sacred</small></span><i class="chev" aria-hidden="true"></i></button>
+        <div class="xdrop"><div class="xin"><div>
+          <p>Indonesian tenor soloist with a rare warmth and tenderness — from orchestral stages to intimate ceremonies.</p>
+          <div class="xbtns"><a class="xres" data-wa="oswin" href="#/contact"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Reservation</a><a class="ulink" href="#/artists/oswin-wilke">View profile <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></div>
+        </div></div></div>
+      </article>
+      <article class="xcard soon">
+        <div class="xph"><span class="xn">(2)</span><div class="xph-in"><span class="plus">+</span>Announcement soon</div></div>
+        <button class="xtog" type="button" aria-expanded="false"><span><b>Coming soon</b><small>New artist · 2027</small></span><i class="chev" aria-hidden="true"></i></button>
+        <div class="xdrop"><div class="xin"><div>
+          <p>The next Senada artist will be announced in 2027. Follow along so you hear them first.</p>
+        </div></div></div>
+      </article>
+      <article class="xcard soon">
+        <div class="xph"><span class="xn">(3)</span><div class="xph-in"><span class="plus">+</span>Announcement soon</div></div>
+        <button class="xtog" type="button" aria-expanded="false"><span><b>Coming soon</b><small>New artist · 2027</small></span><i class="chev" aria-hidden="true"></i></button>
+        <div class="xdrop"><div class="xin"><div>
+          <p>The next Senada artist will be announced in 2027. Follow along so you hear them first.</p>
+        </div></div></div>
+      </article>
+      </div>
+      <div class="xnav"><span class="xhint">Swipe left for more <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span><div class="xarrows"><button type="button" class="xprev" aria-label="Previous artist"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M14 8H2M7 3L2 8l5 5"/></svg></button><button type="button" class="xnext" aria-label="Next artist"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button></div></div>
     </div>
+    <p class="yv"><span>Your voice?</span><a class="ulink" href="#/contact">Send your demo <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></p>
   </section>
 
-  <section class="records wrap">
-    <div class="l reveal">
-      <h2>Let’s<br>Listen</h2>
-      <a class="ulink" href="#/releases">All releases <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
-      <p style="margin-top:20px">New releases and live moments from the Senada roster.</p>
-    </div>
+  <section class="records wrap alt">
+    <h2 class="rec-h reveal">Let’s <span class="it">Listen</span></h2>
     <div class="reveal">
-      <div class="rhead"><h2>Our<br>Records</h2><span class="round"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2"><path d="M28 6L6 28M6 12v16h16"/></svg></span></div>
       <table class="trk">
         <thead><tr><th style="width:56px"></th><th>Track</th><th>Artist</th><th>Type</th><th>Date</th></tr></thead>
         <tbody>
@@ -822,7 +900,7 @@ footer .fl .logo.hz{display:block;width:100%}footer .fl .logo.hz svg{height:auto
     <div><span>Label</span><b>Senada Wave Productions</b></div>
   </div>
 
-  <section class="wrap blk" id="upcoming">
+  <section class="wrap blk alt" id="upcoming">
     <div class="blk-h"><h2 class="reveal">Upcoming<br><span class="it">this December</span></h2><p class="paren reveal">2 dates</p></div>
     <div class="upc">
       <div class="ev reveal">
@@ -856,7 +934,7 @@ footer .fl .logo.hz{display:block;width:100%}footer .fl .logo.hz svg{height:auto
     </div>
   </section>
 
-  <section class="wrap blk" id="listen">
+  <section class="wrap blk alt" id="listen">
     <div class="blk-h"><h2 class="reveal">Listen <span class="it">&amp;</span><br>follow</h2></div>
     <div class="links">
       <div class="lgrp reveal">
@@ -887,7 +965,7 @@ footer .fl .logo.hz{display:block;width:100%}footer .fl .logo.hz svg{height:auto
     </div>
   </section>
 
-  <section class="wrap blk">
+  <section class="wrap blk alt">
     <div class="blk-h"><h2 class="reveal">Gallery</h2><a class="ulink reveal" href="https://www.instagram.com/oswinwilke/" target="_blank" rel="noopener">More on Instagram <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12L12 4M5 4h7v7"/></svg></a></div>
     <div class="gal">
       <figure class="g1 reveal"><img data-img="portrait" alt=""><figcaption>On stage</figcaption></figure>
@@ -945,6 +1023,7 @@ footer .fl .logo.hz{display:block;width:100%}footer .fl .logo.hz svg{height:auto
 </main>
 
 <!-- ================= CONTACT (shared) ================= -->
+<div class="divider dv-c" aria-hidden="true"></div>
 <section class="contact wrap" id="contact-sec">
   <div class="cbox">
     <svg class="waves" viewBox="0 0 900 160" preserveAspectRatio="none" fill="none" stroke="#F3F0EA" stroke-width="1"><path d="M0 80C150 20 300 140 450 80S750 20 900 80"/><path d="M0 95C160 40 290 150 450 95S760 40 900 95" opacity=".6"/><path d="M0 65C140 120 310 10 450 65S740 120 900 65" opacity=".4"/></svg>
@@ -1113,6 +1192,28 @@ document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>{document.qu
 nb.onclick=()=>{if(step>=4)return;step++;steps.forEach((s,i)=>s.classList.toggle('on',i===step));dots.forEach((d,i)=>d.classList.toggle('on',i===Math.min(step,3)));
   if(step===3)nb.innerHTML='Send <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8h12M9 3l5 5-5 5"/></svg>';
   if(step===4){nb.style.display='none';const n=document.querySelector('[name=name]').value.trim();document.getElementById('thx').textContent=n?', '+n:''}};
+</script>
+<script>
+// artist cards: drop-down, swipe, arrows, WhatsApp reservation
+(function(){
+  const sw=document.getElementById('aswipe'); if(!sw) return;
+  sw.querySelectorAll('.xtog').forEach(b=>b.addEventListener('click',()=>{const c=b.closest('.xcard');const o=c.classList.toggle('open');b.setAttribute('aria-expanded',o)}));
+  const step=()=>{const c=sw.querySelector('.xcard');return c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(sw).columnGap||20):400};
+  const wrap=sw.parentElement, prev=wrap.querySelector('.xprev'), next=wrap.querySelector('.xnext');
+  const upd=()=>{prev.disabled=sw.scrollLeft<4;next.disabled=sw.scrollLeft+sw.clientWidth>=sw.scrollWidth-4};
+  prev.addEventListener('click',()=>sw.scrollBy({left:-step(),behavior:'smooth'}));
+  next.addEventListener('click',()=>sw.scrollBy({left:step(),behavior:'smooth'}));
+  sw.addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); upd();
+  // mouse drag to swipe on desktop
+  let down=false,x0=0,s0=0,moved=false;
+  sw.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=false;x0=e.clientX;s0=sw.scrollLeft});
+  addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-x0;if(Math.abs(dx)>5){moved=true;sw.classList.add('drag')}if(moved)sw.scrollLeft=s0-dx});
+  addEventListener('pointerup',()=>{if(!down)return;down=false;if(moved){const n=Math.round(sw.scrollLeft/step());sw.classList.remove('drag');sw.scrollTo({left:n*step(),behavior:'smooth'})}});
+  sw.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+  // Reservation goes to WhatsApp once the link is set in links.js; until then, to the contact form
+  const L=(window.SENADA_LINKS||{});
+  sw.querySelectorAll('.xres[data-wa]').forEach(a=>{const w=(L[a.dataset.wa]||{}).whatsapp;if(w){a.href=w;a.target='_blank';a.rel='noopener'}});
+})();
 </script>
 </body>
 </html>
