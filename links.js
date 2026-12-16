@@ -9,7 +9,7 @@ window.SENADA_LINKS = {
     spotify: "",        // Oswin's Spotify artist profile, e.g. https://open.spotify.com/artist/...
     appleMusic: "",     // Apple Music artist page
     youtubeMusic: "",   // YouTube Music artist page
-    presave: "",        // pre-save / smart link for Thankful & Greatest Gift (from the distributor)
+    presave: "",        // pre-save / smart link (DistroKid HyperFollow) for Thankful (from the distributor)
     musicVideo: "",     // official music video on YouTube (from 18 Dec)
     youtubeChannel: "",
     tiktok: "",
